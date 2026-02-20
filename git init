@@ -1,0 +1,42 @@
+
+public class Envios {
+
+	import java.util.ArrayList;
+	import java.util.List;
+
+	/**
+	 * Clase principal para la gestión de envios de paquetes.
+	 * @author Tu Nombre
+	 * @version 1.0
+	 */
+	public class GestorEnvios {
+
+	    private List<Double> pesos = new ArrayList<>();
+
+	    public void agregarPaquete(double peso) {
+	        pesos.add(peso);
+	    }
+
+	    /**
+	     * Calcula el costo total de los envios.
+	     * ERROR LÓGICO: El bucle tiene un error de límite (<=) que causará IndexOutOfBoundsException.
+	     * REFACTORIZACIÓN: Este método hace demasiadas cosas (suma y aplica impuestos).
+	     */
+	    public double calcularCostoTotal(double tarifaPorKilo) {
+	        double total = 0;
+	        
+	        // ERROR INTENCIONADO: i <= pesos.size() causará error al ejecutar
+	        for (int i = 0; i <= pesos.size(); i++) {
+	            total += pesos.get(i) * tarifaPorKilo;
+	        }
+
+	        // Lógica que debería ser extraída (Refactorización)
+	        if (total > 100) {
+	            total = total * 0.90; // Descuento del 10%
+	        } else {
+	            total = total + 5; // Tasa fija de gestión
+	        }
+	        
+	        return total;
+	    }
+	}
